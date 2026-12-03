@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kontakt | Gawin &amp; Wojnowska</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="/assets/brand/gw-monogram-gold.png">
+  <link rel="preload" href="/assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="site-nav" aria-label="Nawigacja główna">
+    <a class="brand" href="/" aria-label="Gawin &amp; Wojnowska – strona główna">
+      <img class="brand-full" src="/assets/brand/gw-full-gold.png" width="2400" height="944" alt="">
+      <img class="brand-mono" src="/assets/brand/gw-monogram-gold.png" width="1024" height="1024" alt="">
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-list">
+      <span class="menu-toggle-icon" aria-hidden="true"></span>
+      <span>Menu</span>
+    </button>
+    <ul class="nav-list" id="nav-list">
+      <li><a href="/oferta/">Oferta</a></li>
+      <li><a href="/#jak-pracujemy">Jak pracujemy</a></li>
+      <li><a href="/#o-nas">O nas</a></li>
+      <li><a href="/przeglad-ksiegowosci/">Płatny przegląd</a></li>
+      <li class="nav-contact">
+        <a href="/kontakt/" aria-current="page">Kontakt
+          <svg class="arrow" viewBox="0 0 28 16" width="28" height="16" aria-hidden="true" focusable="false"><path d="M1 8h25M19 1.5 26 8l-7 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="contact" id="kontakt" aria-labelledby="contact-title">
+    <div class="contact-inner">
+      <div class="contact-text">
+        <h1 id="contact-title" class="contact-title">Porozmawiajmy o księgowości Twojej spółki</h1>
+        <p class="contact-intro">Zostaw adres e-mail lub numer telefonu. Pozostałe pola są opcjonalne.</p>
+      </div>
+      <form class="contact-form" id="contact-form" method="post" action="/kontakt/" novalidate>
+        <div class="cf-field">
+          <label for="cf-contact">Adres e-mail lub numer telefonu (wymagane)</label>
+          <input id="cf-contact" name="contact" type="text" inputmode="email" autocomplete="email tel" required aria-required="true" aria-describedby="cf-contact-error" spellcheck="false">
+          <p class="cf-error" id="cf-contact-error" hidden></p>
+        </div>
+        <div class="cf-field">
+          <label for="cf-temat">Temat zgłoszenia</label>
+          <div class="cf-select">
+            <select id="cf-temat" name="temat">
+              <option value="">Wybierz temat</option>
+              <option value="ksiegowosc">Obsługa księgowa</option>
+              <option value="zmiana-biura">Zmiana biura</option>
+              <option value="przeglad">Płatny przegląd</option>
+            </select><svg class="select-chev" viewBox="0 0 16 10" width="16" height="10" aria-hidden="true" focusable="false"><path d="M1.5 1.5 8 8l6.5-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <div class="cf-field">
+          <label for="cf-pakiet">Pakiet</label>
+          <div class="cf-select">
+            <select id="cf-pakiet" name="pakiet">
+              <option value="">Wybierz pakiet</option>
+              <option value="standard">Standard</option>
+              <option value="pro">Pro</option>
+              <option value="prestige">Prestige</option>
+            </select><svg class="select-chev" viewBox="0 0 16 10" width="16" height="10" aria-hidden="true" focusable="false"><path d="M1.5 1.5 8 8l6.5-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <div class="cf-field">
+          <label for="cf-name">Imię</label>
+          <input id="cf-name" name="name" type="text" autocomplete="given-name">
+        </div>
+        <div class="cf-field">
+          <label for="cf-company">Nazwa spółki</label>
+          <input id="cf-company" name="company" type="text" autocomplete="organization">
+        </div>
+        <div class="cf-field">
+          <label for="cf-message">Krótko opisz, czego potrzebujesz</label>
+          <textarea id="cf-message" name="message" rows="4"></textarea>
+        </div>
+        <div class="cf-actions">
+          <button class="cf-submit" type="submit" disabled><span>Wyślij zapytanie</span><svg class="arrow" viewBox="0 0 28 16" width="28" height="16" aria-hidden="true" focusable="false"><path d="M1 8h25M19 1.5 26 8l-7 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <p class="cf-privacy">Informacje o przetwarzaniu danych <a href="/polityka-prywatnosci/">Polityka prywatności</a></p>
+        </div>
+        <p class="cf-status" id="cf-status" role="status" aria-live="polite" hidden></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<script src="/hero.js" defer></script>
+<script src="/kontakt/form.js" defer></script>
+</body>
+</html>
