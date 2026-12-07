@@ -1379,3 +1379,35 @@ html { scroll-padding-top: 84px; }
   .cf-submit { width: auto; min-width: 14.5rem; gap: var(--gw-space-6); flex: none; }
   .cf-privacy { margin: 0; }
 }
+
+/* ---------- Block 12: Dane kontaktowe ---------- */
+.details { background: var(--gw-ivory); color: var(--gw-ink); }
+.details-inner { max-width: var(--gw-container); margin: 0 auto; padding: 0 var(--gw-gutter); }
+.details-grid { padding: var(--gw-space-4) 0 var(--gw-space-8); border-top: 1px solid var(--gw-gold); }
+.details-title {
+  margin: 0 0 var(--gw-space-1); color: var(--gw-ink);
+  font-size: clamp(2.25rem, 9vw, 3.25rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+.details-intro { margin: 0 0 var(--gw-space-3); max-width: 24em; color: var(--gw-slate); font-size: 1.125rem; line-height: 1.5; }
+.details-list { min-width: 0; }
+.details-row {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--gw-space-2);
+  padding: 12px 0; border-bottom: 1px solid var(--gw-line); color: var(--gw-navy); text-decoration: none;
+}
+.details-text-col { display: block; min-width: 0; }
+.details-label { display: block; color: var(--gw-ink); font-size: 1rem; font-weight: 700; line-height: 1.3; }
+.details-label-muted { color: var(--gw-slate); }
+.details-value { display: block; margin-top: 2px; color: var(--gw-navy); font-size: clamp(1rem, 4.4vw, 1.5rem); font-weight: 800; line-height: 1.25; letter-spacing: -0.015em; overflow-wrap: anywhere; }
+.details-row .arrow { flex: none; color: var(--gw-gold); }
+.details-row:hover .details-value { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.details-row:focus-visible { outline: 3px solid var(--gw-navy); outline-offset: 2px; }
+.details-office { padding: 12px 0 0; }
+.details-address { display: block; margin-top: 2px; color: var(--gw-ink); font-size: 1.125rem; line-height: 1.4; }
+@media (min-width: 900px) {
+  .details-inner { max-width: 1536px; }
+  .details-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; padding: 72px 0 96px; }
+  .details-title { font-size: clamp(2.75rem, 5vw, 4.5rem); margin-bottom: var(--gw-space-2); }
+  .details-intro { margin: 0; }
+  .details-list { padding-left: clamp(32px, 4.5vw, 68px); padding-top: 12px; }
+}
