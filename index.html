@@ -262,6 +262,32 @@
   </section>
 </main>
 
+<div class="callback" id="callback" data-endpoint="/api/submit">
+  <div class="callback-panel" id="callback-panel" role="dialog" aria-labelledby="callback-title" hidden>
+    <div class="callback-head">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h2 id="callback-title">Bezpłatna konsultacja · 15 minut</h2>
+      <button class="callback-close" type="button" aria-label="Zamknij okno"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </div>
+    <form class="callback-body" method="post" novalidate>
+      <div class="hp" aria-hidden="true"><label>Nie wypełniaj tego pola<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <p class="callback-intro">Podaj numer telefonu, a oddzwonimy.</p>
+      <label for="callback-phone">Numer telefonu</label>
+      <input id="callback-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="np. +48 …" aria-describedby="callback-error">
+      <p class="callback-error" id="callback-error" hidden></p>
+      <button class="callback-submit" type="submit" disabled><span>Poproś o bezpłatną konsultację</span><svg class="arrow" viewBox="0 0 28 16" width="28" height="16" aria-hidden="true" focusable="false"><path d="M1 8h25M19 1.5 26 8l-7 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <p class="callback-status" id="callback-status" role="status" aria-live="polite" hidden></p>
+      <p class="callback-privacy">Informacje o przetwarzaniu danych <a href="/polityka-prywatnosci/">Polityka prywatności</a></p>
+    </form>
+    <div class="callback-done" hidden>
+      <p class="callback-done-title">Potwierdzenie zgłoszenia</p>
+      <p class="callback-done-text" role="status">Dziękujemy! Wkrótce oddzwonimy.</p>
+    </div>
+  </div>
+  <button class="callback-launch" type="button" aria-label="Poproś o bezpłatną konsultację" aria-expanded="false" aria-controls="callback-panel"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+
 <script src="hero.js" defer></script>
+<script src="callback.js" defer></script>
 </body>
 </html>

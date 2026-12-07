@@ -70,15 +70,73 @@
     if (contact.getAttribute("aria-invalid") === "true" && validContact(contact.value)) clearError();
   });
 
+  var MSG_PENDING = "Wysyłamy zgłoszenie…";
+  var MSG_ERROR = "Nie udało się wysłać zgłoszenia. Spróbuj ponownie.";
+  var MSG_SUCCESS = "Dziękujemy za wiadomość. Skontaktujemy się w sprawie Twojego zgłoszenia.";
+  var submitLabel = submit.querySelector("span");
+  var LABEL = submitLabel.textContent;
+  var busy = false;
+  var requestKey = null; // same key on retry so the server drops duplicates
+
+  function makeKey() {
+    try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); } catch (e) {}
+    return "k" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+  }
+  function setBusy(on) {
+    busy = on;
+    submit.disabled = on;
+    submit.setAttribute("aria-busy", on ? "true" : "false");
+    submitLabel.textContent = on ? MSG_PENDING : LABEL;
+  }
+  function showStatus(text, isError) {
+    status.textContent = text;
+    status.hidden = !text;
+    status.classList.toggle("is-error", !!isError);
+  }
+  function val(id) { return document.getElementById(id).value; }
+
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
+    if (busy) return;
     if (!validContact(contact.value)) {
       showError();
       return;
     }
     clearError();
-    status.textContent = MSG_PREVIEW;
-    status.hidden = false;
+    var endpoint = form.getAttribute("data-endpoint") || "";
+    if (!endpoint) {
+      showStatus(MSG_PREVIEW, false);
+      return;
+    }
+    if (!requestKey) requestKey = makeKey();
+    setBusy(true);
+    showStatus("", false);
+    fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        type: "contact",
+        contact: contact.value.trim(),
+        temat: temat.value,
+        pakiet: pakiet.value,
+        name: val("cf-name"),
+        company: val("cf-company"),
+        message: val("cf-message"),
+        website: (form.elements.website || {}).value || "",
+        key: requestKey
+      })
+    }).then(function (res) {
+      if (!res.ok) throw new Error("http " + res.status);
+      setBusy(false);
+      requestKey = null;
+      form.reset();
+      markEmpty(temat);
+      markEmpty(pakiet);
+      showStatus(MSG_SUCCESS, false);
+    }).catch(function () {
+      setBusy(false);
+      showStatus(MSG_ERROR, true); // fields and chosen topic stay for a retry
+    });
   });
 
   // Enable the button only once the handler is in place.
