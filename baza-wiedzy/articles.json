@@ -1,0 +1,33 @@
+{
+  "_note": "Lista artykułów Bazy wiedzy. Strona główna pokazuje 3 z najwyższym order. Nowy artykuł = nowy wpis z wyższym order.",
+  "articles": [
+    {
+      "order": 2,
+      "route": "/baza-wiedzy/zmiana-biura-rachunkowego-spolki/",
+      "title": "Zmiana biura rachunkowego w spółce z o.o.",
+      "topic": "Zmiana biura",
+      "description": "Sprawdź listę dokumentów, sald i dostępów oraz ustal, kto kończy rozliczenia ostatniego miesiąca.",
+      "image": {
+        "src": "/assets/photos/process-team.jpg",
+        "width": 2000,
+        "height": 1501,
+        "alt": "Ewa i Aleksandra podczas pracy przy komputerze",
+        "position": "50% 30%"
+      }
+    },
+    {
+      "order": 1,
+      "route": "/baza-wiedzy/miesieczny-raport-dla-zarzadu-spolki/",
+      "title": "Co powinien zawierać miesięczny raport dla zarządu spółki?",
+      "topic": "Raportowanie dla zarządu",
+      "description": "Zobacz, jak połączyć wynik, gotówkę, należności i zobowiązania w jednym raporcie dla zarządu.",
+      "image": {
+        "src": "/assets/photos/reporting-team.jpg",
+        "width": 2000,
+        "height": 1501,
+        "alt": "Ewa i Aleksandra omawiają zestawienia i wykresy",
+        "position": "50% 34%"
+      }
+    }
+  ]
+}
