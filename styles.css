@@ -1586,3 +1586,14 @@ main { padding-bottom: 0; }
 .legal a { color: var(--gw-navy); font-weight: 600; text-decoration: underline; text-decoration-color: var(--gw-gold); text-underline-offset: 3px; }
 .legal a:hover { color: var(--gw-ink); }
 .legal a:focus-visible { outline: 3px solid var(--gw-navy); outline-offset: 3px; }
+
+/* Złota Firma 2026 card (inside #opinie) */
+.award-card { display: grid; gap: var(--gw-space-2); margin-top: var(--gw-space-4); padding-top: var(--gw-space-3); border-top: 1px solid var(--gw-gold); }
+.award-logo { display: block; width: 250px; max-width: 100%; height: auto; }
+.award-title { margin: 0 0 var(--gw-space-1); color: var(--gw-ink); font-size: clamp(1.5rem, 6.6vw, 2.25rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; overflow-wrap: anywhere; }
+.award-text p { margin: 0 0 var(--gw-space-1); max-width: 36em; font-size: 1.0625rem; line-height: 1.55; }
+@container (min-width: 900px) {
+  .award-card { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: center; gap: var(--gw-space-4); margin-top: 1.4cqw; padding-top: 1.8cqw; border-top-color: var(--gw-line); }
+  .award-logo { width: min(326px, 100%); margin-left: 0; }
+  .award-title { font-size: clamp(1.75rem, 2.4cqw, 2.25rem); }
+}
