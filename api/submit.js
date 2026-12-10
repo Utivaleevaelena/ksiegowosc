@@ -8,7 +8,24 @@
 "use strict";
 
 const DEFAULT_TO = "biuro@kancelariarachunkowa.net";
-const TEMAT = { ksiegowosc: "Obsługa księgowa", "zmiana-biura": "Zmiana biura", przeglad: "Płatny przegląd" };
+const TEMAT = {
+  ksiegowosc: "Obsługa księgowa",
+  "zmiana-biura": "Zmiana biura",
+  przeglad: "Płatny przegląd",
+  "estonski-cit": "Księgowość spółek na estońskim CIT",
+  "przeglad-ksiag": "Przegląd ksiąg rachunkowych",
+  "raporty-zarzadu": "Raporty dla zarządu",
+  "odtwarzanie-ksiag": "Odtwarzanie ksiąg i wyprowadzanie zaległości",
+  "ksiegowosc-deweloperow": "Księgowość spółek deweloperskich",
+  "ksiegowosc-produkcji": "Księgowość firm produkcyjnych",
+  "ecommerce-vat-oss": "Księgowość e-commerce i VAT OSS",
+  "wsparcie-audytu": "Wsparcie księgowe przy badaniu sprawozdania finansowego",
+  "przeksztalcenia-spolek": "Księgowość przy przekształceniach spółek",
+  "rozliczanie-dotacji": "Księgowe rozliczanie dotacji i grantów",
+  "koszty-br": "Ewidencja kosztów prac B+R",
+  "raporty-grup-kapitalowych": "Pakiety raportowe dla grup kapitałowych",
+  "zewnetrzny-cfo": "Zewnętrzny dyrektor finansowy",
+};
 const PAKIET = { standard: "Standard", pro: "Pro", prestige: "Prestige" };
 
 function clean(v, max) {
@@ -35,7 +52,7 @@ function build(body) {
   }
   const contact = clean(body.contact, 254);
   if (!(isEmail(contact) || isPhone(contact))) return { error: "contact" };
-  const temat = TEMAT[clean(body.temat, 40)] || "";
+  const temat = Object.prototype.hasOwnProperty.call(TEMAT, clean(body.temat, 40)) ? TEMAT[clean(body.temat, 40)] : "";
   const pakiet = PAKIET[clean(body.pakiet, 40)] || "";
   const name = clean(body.name, 120);
   const company = clean(body.company, 160);
